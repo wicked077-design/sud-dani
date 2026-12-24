@@ -1,0 +1,19 @@
+# Крок 2. Проба: розмір і будова наборів «Стан розгляду» та «Рішення». Нічого не публікує.
+# Друкуються лише назви стовпців і підсумки, без жодного запису.
+name: Проба рішень і стану справ
+on:
+  push:
+    branches: [proba-2]
+permissions:
+  contents: read
+jobs:
+  proba:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        nabir: ["532", "7636"]
+    steps:
+      - uses: actions/checkout@v4
+      - run: df -h /mnt / | cat; python3 proba2.py ${{ matrix.nabir }}
