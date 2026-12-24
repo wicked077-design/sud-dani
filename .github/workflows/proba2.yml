@@ -1,6 +1,4 @@
-# Крок 2. Проба: розмір і будова наборів «Стан розгляду» та «Рішення». Нічого не публікує.
-# Друкуються лише назви стовпців і підсумки, без жодного запису.
-name: Проба рішень і стану справ
+name: Проба переліку наборів
 on:
   push:
     branches: [proba-2]
@@ -9,11 +7,14 @@ permissions:
 jobs:
   proba:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
-    strategy:
-      fail-fast: false
-      matrix:
-        nabir: ["532", "7636"]
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - run: df -h /mnt / | cat; python3 proba2.py ${{ matrix.nabir }}
+      - run: |
+          curl -sS https://dsa.court.gov.ua/dsa/inshe/oddata/ -o p.html; wc -c p.html
+          grep -noE '(url|ajax|sAjaxSource|action|\$\.(get|post)|open_data)[^<]{0,200}' p.html | cut -c1-300 | head -60
+          grep -oE '<script[^>]+src="[^"]+"' p.html | head -40
+          for u in $(grep -oE 'src="[^"]*(open|data)[^"]*\.js[^"]*"' p.html | cut -d'"' -f2); do echo "== $u"; case $u in http*) ;; *) u="https://dsa.court.gov.ua$u";; esac; curl -sS "$u" | grep -oE '.{0,120}(ajax|\.php).{0,200}' | head -20; done
+          curl -sS https://dsa.court.gov.ua/dsa/inshe/oddata/532/ -o s.html
+          grep -oE '.{0,300}open_data_files.{0,300}' s.html | head -4
+          grep -oE '.{0,80} MB.{0,20}' s.html | head -4
+          curl -sS 'https://dsa.court.gov.ua/open_data_json.php?json=7636' | head -c 1500
