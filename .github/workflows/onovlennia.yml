@@ -1,0 +1,24 @@
+name: Оновлення даних
+on:
+  workflow_dispatch:
+  schedule:
+    # ДСА викладає файли близько 11:10 за Києвом. Другий запуск — на випадок збою або запізнення.
+    - cron: "37 9 * * *"
+    - cron: "23 15 * * *"
+concurrency:
+  group: onovlennia
+permissions:
+  contents: write
+jobs:
+  dani:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: python3 -m venv "$RUNNER_TEMP/v" && "$RUNNER_TEMP/v/bin/pip" install -q cryptography
+      - run: '"$RUNNER_TEMP/v/bin/python" onovlennia.py'
+        env:
+          MOI_SPRAVY: ${{ secrets.MOI_SPRAVY }}
+          GH_TOKEN: ${{ github.token }}
