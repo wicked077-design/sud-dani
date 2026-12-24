@@ -1,30 +1,25 @@
-name: Наскрізна проба
+name: Проба переліку років
 on:
   push:
     branches: [proba-2]
 permissions:
-  contents: write
+  contents: read
 jobs:
   proba:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
     steps:
-      - uses: actions/checkout@v4
-        with: {ref: proba-2}
-      - run: python3 -m venv "$RUNNER_TEMP/v" && "$RUNNER_TEMP/v/bin/pip" install -q cryptography
-      - env:
-          GH_TOKEN: ${{ github.token }}
-          TAG: proba
-          BRANCH: proba-2
-        run: |
-          K=$(python3 -c "import os,base64;print(base64.urlsafe_b64encode(os.urandom(32)).decode().rstrip('='))"); echo "::add-mask::$K"
-          export MOI_SPRAVY=$(printf 'MS1.%s\nземельна частка\nприватбанк' "$K")
-          "$RUNNER_TEMP/v/bin/python" onovlennia.py
-          echo "--- другий запуск"; "$RUNNER_TEMP/v/bin/python" onovlennia.py
-          python3 - <<'PY'
-          import json, urllib.request as u
-          m=json.load(open('manifest.json')); print('years', m['years'])
-          for n,s in m['sets'].items():
-              r=u.Request(f"https://github.com/{m['repo']}/releases/download/{m['tag']}/{n}-{s['ver']}.pack",headers={'Range':'bytes=0-7'})
-              a=u.urlopen(r); print(n, a.status, a.read(), s['rows'], s['size']>>20, 'МБ')
-          PY
+      - run: |
+          D=(--data-urlencode sEcho=1 --data-urlencode iColumns=5 --data-urlencode iDisplayStart=0 --data-urlencode iDisplayLength=100 --data-urlencode iSortCol_0=3 --data-urlencode sSortDir_0=desc --data-urlencode iSortingCols=1 --data-urlencode q_ver=arbitr --data-urlencode date=~ --data-urlencode "court=Державна судова адміністрація України")
+          for S in "" "судових рішень"; do
+          curl -sS -D h -o r -H 'X-Requested-With: XMLHttpRequest' -e https://dsa.court.gov.ua/dsa/inshe/oddata/ "${D[@]}" --data-urlencode "sSearch=$S" https://dsa.court.gov.ua/opendata_data.php
+          echo "=== [$S]"; head -3 h; grep -i content- h; wc -c r; head -c 900 r; echo; tail -c 300 r | cat -v | tail -c 300; echo
+          python3 -c "
+          import json
+          b=open('r','rb').read()
+          for e in ('utf-8-sig','cp1251'):
+              try:
+                  d=json.loads(b.decode(e),strict=False);print(e,'OK',len(d.get('aaData',[])));break
+              except Exception as x:print(e,type(x).__name__,str(x)[:200])
+          "
+          done
+          curl -sS https://dsa.court.gov.ua/dsa/inshe/oddata/ -o p; grep -n 'attr_title\|q_srch' p | cut -c1-300
