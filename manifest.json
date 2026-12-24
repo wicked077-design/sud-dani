@@ -2,6 +2,15 @@
  "key": "db5da839403a",
  "repo": "wicked077-design/sud-dani",
  "sets": {
+  "r2024": {
+   "at": 1798112659,
+   "n": 8192,
+   "rows": 8106282,
+   "size": 374088719,
+   "src": "https://dsa.court.gov.ua//storage/portal/open_data_files/91509/829/b7899529b6496f420c3c6bad1e938aaf.zip",
+   "terms": "",
+   "ver": "20261224115526"
+  },
   "r2025": {
    "at": 1798112659,
    "n": 8192,
