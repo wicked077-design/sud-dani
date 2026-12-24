@@ -78,10 +78,10 @@ def links(number, ext):
 
 def decision_years():
     path = TMP + "/list.json"
-    form = {"sEcho": "1", "iColumns": "5", "iDisplayStart": "0", "iDisplayLength": "200", "iSortCol_0": "3", "sSortDir_0": "desc",
-            "iSortingCols": "1", "q_ver": "arbitr", "date": "~", "sSearch": "реєстр судових рішень",
+    form = {"sEcho": "1", "iColumns": "5", "iDisplayStart": "0", "iDisplayLength": "100", "iSortCol_0": "3", "sSortDir_0": "desc",
+            "iSortingCols": "1", "q_ver": "arbitr", "date": "~", "sSearch": "судових рішень",
             "court": "Державна судова адміністрація України"}
-    extra = []
+    extra = ["-H", "X-Requested-With: XMLHttpRequest", "-e", SITE + "/dsa/inshe/oddata/"]
     for k, v in form.items():
         extra += ["--data-urlencode", f"{k}={v}"]
     curl(SITE + "/opendata_data.php", path, *extra, limit=120)
@@ -100,10 +100,12 @@ def decision_years():
 # ---------- читання ----------
 
 def flat(x):
-    return " ".join(x.split())
+    return " ".join(x.split()) if "\n" in x or "\t" in x or "\r" in x or "  " in x else x.strip()
 
 
 def iso(x):
+    if x[4:5] == "-" and x[7:8] == "-":
+        return x[:10]
     m = re.match(r"(\d{4})-(\d\d)-(\d\d)", x) or None
     if m:
         return m.group(0)
