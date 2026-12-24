@@ -1,25 +1,15 @@
 {
- "checked": 1798108232,
- "key": "bad24d83d6f9",
+ "key": "0a8c28a3f5d6",
  "repo": "wicked077-design/sud-dani",
  "sets": {
-  "r2026": {
-   "at": 1798108232,
+  "r2019": {
+   "at": 1798109032,
    "n": 8192,
-   "rows": 9502380,
-   "size": 429298615,
-   "src": "https://dsa.court.gov.ua//storage/portal/open_data_files/91509/7636/e1f5c08a9bd155644638d4a16c07606a.zip",
-   "terms": "436d7742dd51",
-   "ver": "20261224103223"
-  },
-  "zas": {
-   "at": 1798108232,
-   "n": 2048,
-   "rows": 526536,
-   "size": 61099038,
-   "src": "https://dsa.court.gov.ua//storage/portal/open_data_files/91509/513/8faabdb91244be394947eb26f2153a1f.csv",
-   "terms": "436d7742dd51",
-   "ver": "20261224103123"
+   "rows": 3270328,
+   "size": 156698953,
+   "src": "https://dsa.court.gov.ua/open_data_files/91509/416/ac1dc3da465727ac183bb670c6328e07.zip",
+   "terms": "",
+   "ver": "20261224104403"
   }
  },
  "tag": "proba",
