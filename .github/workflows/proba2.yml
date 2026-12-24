@@ -1,14 +1,30 @@
-name: Проба переліку наборів
+name: Наскрізна проба
 on:
   push:
     branches: [proba-2]
 permissions:
-  contents: read
+  contents: write
 jobs:
   proba:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 120
     steps:
-      - run: |
-          curl -sS 'https://dsa.court.gov.ua/js/od.min.js?v=1' | head -c 6000; echo
-          curl -sS https://dsa.court.gov.ua/dsa/inshe/oddata/ | grep -n -iE 'oddata|registry|reestr|type="hidden"|court_id|od_' | cut -c1-300 | head -30
+      - uses: actions/checkout@v4
+        with: {ref: proba-2}
+      - run: python3 -m venv "$RUNNER_TEMP/v" && "$RUNNER_TEMP/v/bin/pip" install -q cryptography
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: proba
+          BRANCH: proba-2
+        run: |
+          K=$(python3 -c "import os,base64;print(base64.urlsafe_b64encode(os.urandom(32)).decode().rstrip('='))"); echo "::add-mask::$K"
+          export MOI_SPRAVY=$(printf 'MS1.%s\nземельна частка\nприватбанк' "$K")
+          "$RUNNER_TEMP/v/bin/python" onovlennia.py
+          echo "--- другий запуск"; "$RUNNER_TEMP/v/bin/python" onovlennia.py
+          python3 - <<'PY'
+          import json, urllib.request as u
+          m=json.load(open('manifest.json')); print('years', m['years'])
+          for n,s in m['sets'].items():
+              r=u.Request(f"https://github.com/{m['repo']}/releases/download/{m['tag']}/{n}-{s['ver']}.pack",headers={'Range':'bytes=0-7'})
+              a=u.urlopen(r); print(n, a.status, a.read(), s['rows'], s['size']>>20, 'МБ')
+          PY
