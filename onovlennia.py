@@ -65,12 +65,13 @@ def links(number, ext):
     curl(f"{SITE}/dsa/inshe/oddata/{number}/", path, limit=120)
     page = open(path, encoding="utf-8", errors="replace").read()
     found = []
-    marks = list(re.finditer(r'https://dsa\.court\.gov\.ua/+storage/portal/open_data_files/\d+/%d/[a-z0-9_-]+\.%s' % (number, ext), page, re.I))
+    marks = list(re.finditer(r'(?:https://dsa\.court\.gov\.ua/+storage/portal)?/open_data_files/\d+/%d/[a-z0-9_-]+\.%s' % (number, ext), page, re.I))
     for i, m in enumerate(marks):
         part = page[m.end():marks[i + 1].start() if i + 1 < len(marks) else m.end() + 3000]
         size = re.search(r"([\d.]+)\s*MB", part)
-        if m.group(0) not in [x[0] for x in found]:
-            found.append((m.group(0), float(size.group(1)) if size else 0.0))
+        url = m.group(0) if m.group(0).startswith("https") else SITE + m.group(0)
+        if url not in [x[0] for x in found]:
+            found.append((url, float(size.group(1)) if size else 0.0))
     if not found:
         raise Stop("на сторінці ДСА немає посилання на файл")
     return found
