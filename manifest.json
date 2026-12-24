@@ -1,0 +1,17 @@
+{
+ "key": "4e04a575e4c4",
+ "repo": "wicked077-design/sud-dani",
+ "sets": {
+  "zas": {
+   "at": 1798107811,
+   "n": 2048,
+   "rows": 526536,
+   "size": 61082958,
+   "src": "https://dsa.court.gov.ua//storage/portal/open_data_files/91509/513/8faabdb91244be394947eb26f2153a1f.csv",
+   "terms": "35099560d69b",
+   "ver": "20261224102533"
+  }
+ },
+ "tag": "proba",
+ "v": 1
+}
