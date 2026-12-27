@@ -112,13 +112,13 @@
    "ver": "20261226101328"
   },
   "stan": {
-   "at": 1798279816,
+   "at": 1798366372,
    "n": 2048,
-   "rows": 1486846,
-   "size": 93546947,
-   "src": "https://dsa.court.gov.ua//storage/portal/open_data_files/91509/532/0ea568b001fe6b6e205c8a7803d65e40.zip",
+   "rows": 1397588,
+   "size": 82407939,
+   "src": "https://dsa.court.gov.ua//storage/portal/open_data_files/91509/532/cb121a8106daac11e89dad09c48b4abd.zip",
    "terms": "894dbd4d138a",
-   "ver": "20261226101210"
+   "ver": "20261227101347"
   },
   "zas": {
    "at": 1798112659,
