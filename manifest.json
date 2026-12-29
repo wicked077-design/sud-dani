@@ -103,13 +103,13 @@
    "ver": "20261224115227"
   },
   "r2026": {
-   "at": 1798453658,
+   "at": 1798540000,
    "n": 8192,
-   "rows": 9616606,
-   "size": 434377240,
-   "src": "https://dsa.court.gov.ua//storage/portal/open_data_files/91509/7636/b97d5d420d90ad51bd99c76d168e58bb.zip",
+   "rows": 9630841,
+   "size": 435002406,
+   "src": "https://dsa.court.gov.ua//storage/portal/open_data_files/91509/7636/0e4b677e13857551f89194460783c223.zip",
    "terms": "894dbd4d138a",
-   "ver": "20261228103104"
+   "ver": "20261229103042"
   },
   "stan": {
    "at": 1798540000,
