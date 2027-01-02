@@ -49,13 +49,13 @@
    "ver": "20261224120900"
   },
   "r2020": {
-   "at": 1798112659,
+   "at": 1798884724,
    "n": 8192,
-   "rows": 7191232,
-   "size": 337338301,
-   "src": "https://dsa.court.gov.ua//storage/portal/open_data_files/91509/541/99f6a888fa4a9c5f886906900b5dd0e9.zip",
+   "rows": 7191236,
+   "size": 337337188,
+   "src": "https://dsa.court.gov.ua//storage/portal/open_data_files/91509/541/db3975a8079d8ac4375bbaa96729e57f.zip",
    "terms": "",
-   "ver": "20261224120646"
+   "ver": "20270102101405"
   },
   "r2021": {
    "at": 1798819469,
